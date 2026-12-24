@@ -1,4 +1,4 @@
-name: generate arcade contribution graphs
+name: Generate Images
 
 on:
   schedule: # Run automatically every 24 hours
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: generate contribution graph SVGs
+      - name: Generate contribution graph SVGs
         uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
         env:
           NODE_OPTIONS: --max-old-space-size=6144
@@ -26,7 +26,7 @@ jobs:
           games: 'pacman,breakout,galaga,puzzle-bobble,bomberman'
 
           # Push the generated SVGs to the output branch
-      - name: push SVGs to the output branch
+      - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 #v5.0.0
         with:
           target_branch: output
