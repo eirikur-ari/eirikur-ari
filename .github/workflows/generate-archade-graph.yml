@@ -1,5 +1,4 @@
 name: Generate SVGs
-description: Generates SVGs for the arcade contribution graph and pushes them to the output branch.
 
 on:
   schedule: # Run automatically every 24 hours
