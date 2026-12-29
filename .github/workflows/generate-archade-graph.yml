@@ -10,6 +10,7 @@ on:
 
 jobs:
   generate:
+    name: Generate SVGs 
     permissions:
       contents: write
     runs-on: ubuntu-latest
