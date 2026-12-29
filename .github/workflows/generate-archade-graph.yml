@@ -16,14 +16,36 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Generate SVGs for arcade contribution graph
+      - name: Generate SVGs for Pacman contribution graph
         uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'pacman'
+
+      - name: Generate SVGs for Breakout contribution graph
+        uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'breakout'
+
+      - name: Generate SVGs for Galaga contribution graph
+        uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
         with:
           github_user_name: ${{ github.repository_owner }}
           # Comma-separated list of game names to generate. Default: pacman
-          games: 'pacman,breakout,galaga,puzzle-bobble,bomberman'
+          games: 'galaga'
+
+      - name: Generate SVGs for Puzzle Bobble contribution graph
+        uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'puzzle-bobble'
+
+      - name: Generate SVGs for Bomberman contribution graph
+        uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 #v5.0.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'bomberman'
 
           # Push the generated SVGs to the output branch
       - name: Push SVGs to the output branch
